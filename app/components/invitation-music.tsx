@@ -1,4 +1,4 @@
-import { forwardRef, useImperativeHandle, useRef, useState } from "react";
+import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from "react";
 
 export type InvitationMusicHandle = {
   play: () => void;
@@ -22,19 +22,51 @@ function MusicIcon({ playing }: { playing: boolean }) {
 export const InvitationMusic = forwardRef<InvitationMusicHandle, { visible: boolean }>(
   function InvitationMusic({ visible }, ref) {
     const audioRef = useRef<HTMLAudioElement>(null);
+    const shouldResumeRef = useRef(false);
     const [playing, setPlaying] = useState(false);
     const [error, setError] = useState(false);
 
-    function play() {
+    const play = useCallback(() => {
       const audio = audioRef.current;
       if (!audio) return;
 
+      shouldResumeRef.current = true;
       setError(false);
       void audio.play().catch((reason: unknown) => {
         if (reason instanceof DOMException && reason.name === "AbortError") return;
+        shouldResumeRef.current = false;
         setError(true);
       });
-    }
+    }, []);
+
+    useEffect(() => {
+      function pauseForBackground() {
+        audioRef.current?.pause();
+        setPlaying(false);
+      }
+
+      function handleVisibilityChange() {
+        if (document.hidden) pauseForBackground();
+        else resumeOnReturn();
+      }
+
+      function resumeOnReturn() {
+        if (!document.hidden && shouldResumeRef.current && audioRef.current?.paused) play();
+      }
+
+      document.addEventListener("visibilitychange", handleVisibilityChange);
+      window.addEventListener("pagehide", pauseForBackground);
+      window.addEventListener("pageshow", resumeOnReturn);
+      window.addEventListener("focus", resumeOnReturn);
+
+      return () => {
+        document.removeEventListener("visibilitychange", handleVisibilityChange);
+        window.removeEventListener("pagehide", pauseForBackground);
+        window.removeEventListener("pageshow", resumeOnReturn);
+        window.removeEventListener("focus", resumeOnReturn);
+        audioRef.current?.pause();
+      };
+    }, [play]);
 
     useImperativeHandle(ref, () => ({ play }));
 
@@ -42,7 +74,10 @@ export const InvitationMusic = forwardRef<InvitationMusicHandle, { visible: bool
       const audio = audioRef.current;
       if (!audio) return;
       if (audio.paused) play();
-      else audio.pause();
+      else {
+        shouldResumeRef.current = false;
+        audio.pause();
+      }
     }
 
     return (
@@ -52,9 +87,9 @@ export const InvitationMusic = forwardRef<InvitationMusicHandle, { visible: bool
           src="/song.mp3"
           preload="auto"
           loop
-          onPlaying={() => { setPlaying(true); setError(false); }}
+          onPlaying={() => { shouldResumeRef.current = true; setPlaying(true); setError(false); }}
           onPause={() => setPlaying(false)}
-          onError={() => { setPlaying(false); setError(true); }}
+          onError={() => { shouldResumeRef.current = false; setPlaying(false); setError(true); }}
         />
         {visible && (
           <>
