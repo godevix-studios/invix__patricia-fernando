@@ -88,13 +88,30 @@
   padding: 0;
   border: 1px solid rgba(1,24,53,.2);
   border-radius: 50%;
-  color: var(--ink);
-  background: var(--paper-light);
+  color: var(--ink, #011835);
+  background: var(--paper-light, #fbf6ee);
   box-shadow: 0 7px 24px rgba(1,24,53,.18);
   transition: transform .25s, background .25s;
 }
-.floating-music:hover { transform: translateY(-3px); background: var(--paper); }
+.floating-music:hover { transform: translateY(-3px); background: var(--paper, #feebd8); }
 .floating-music svg { width: 22px; height: 22px; }
+.music-error {
+  position: fixed;
+  z-index: 30;
+  right: 24px;
+  bottom: 90px;
+  width: min(260px, calc(100vw - 34px));
+  margin: 0;
+  padding: 12px;
+  border: 1px solid rgba(1,24,53,.2);
+  border-radius: 8px;
+  color: #011835;
+  background: #fbf6ee;
+  box-shadow: 0 7px 24px rgba(1,24,53,.18);
+  font-family: "Manrope", sans-serif;
+  font-size: .75rem;
+  line-height: 1.4;
+}
 
 .paper-section {
   position: relative;
@@ -361,7 +378,6 @@
 .site-footer .footer-credit { margin-top: 46px; color: var(--ink-soft); font-family: "Manrope", sans-serif; font-size: .65rem; letter-spacing: .02em; }
 .footer-credit a { color: inherit; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }
 .footer-credit a:hover { color: var(--ink); }
-.music-embed { position: fixed; width: 1px; height: 1px; bottom: 0; left: 0; border: 0; opacity: 0; pointer-events: none; }
 
 @media (max-width: 700px) {
   .open-hero-image { object-position: center center; }
@@ -372,6 +388,7 @@
   .open-hero-date { margin-top: 23px; font-size: 1.32rem; }
   .open-hero-venue { font-size: .58rem; }
   .floating-music { right: 17px; bottom: 17px; width: 50px; height: 50px; }
+  .music-error { right: 17px; bottom: 78px; }
   .paper-section { padding: 110px 26px 120px; }
   .paper-section h2, .blessing-section h2, .venue-section h2, .dress-section h2, .rsvp-section h2, .date-section h2 { font-size: clamp(3.7rem, 14vw, 5.2rem); }
   .paper-section p, .blessing-section p, .venue-section p, .dress-section p, .rsvp-section p, .date-section p { font-size: 1.3rem; line-height: 1.48; }

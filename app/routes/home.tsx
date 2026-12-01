@@ -1,9 +1,9 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { Route } from "./+types/home";
 import { cn } from "../lib/cn";
+import { InvitationMusic, type InvitationMusicHandle } from "../components/invitation-music";
 
-const songId = "0OGCsECyIt8";
 const venueMapUrl = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3644.3351726311807!2d-104.51489199999999!3d24.019243!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x869bb07ee698b0d9%3A0x46e42c3f9728aae5!2sHacienda%20Victoria!5e0!3m2!1ses-419!2smx!4v1795449568264!5m2!1ses-419!2smx";
 
 const storyText = {
@@ -64,21 +64,6 @@ function ArrowIcon({ diagonal = false }: { diagonal?: boolean }) {
   ) : (
     <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
       <path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="1.5" />
-    </svg>
-  );
-}
-
-function MusicIcon({ playing }: { playing: boolean }) {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
-      <path
-        d="M9 18V5l11-2v13M9 8l11-2M9 18c0 1.4-1.3 2.5-3 2.5S3 19.4 3 18s1.3-2.5 3-2.5S9 16.6 9 18Zm11-2c0 1.4-1.3 2.5-3 2.5s-3-1.1-3-2.5 1.3-2.5 3-2.5 3 1.1 3 2.5Z"
-        stroke="currentColor"
-        strokeWidth="1.4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      {!playing && <path d="M3 3 21 21" stroke="currentColor" strokeWidth="1.4" />}
     </svg>
   );
 }
@@ -215,7 +200,7 @@ function PhotoBand({ src, alt, placement }: { src: string; alt: string; placemen
   );
 }
 
-function Invitation({ playing, onToggleMusic }: { playing: boolean; onToggleMusic: () => void }) {
+function Invitation() {
   const reduceMotion = useReducedMotion();
 
   const fadeInUp = (delay: number) => ({
@@ -282,16 +267,6 @@ function Invitation({ playing, onToggleMusic }: { playing: boolean; onToggleMusi
               </svg>
             </a> */}
       </section>
-
-      <button
-        className={cn("floating-music", playing && "is-playing")}
-        type="button"
-        onClick={onToggleMusic}
-        aria-label={playing ? "Pausar música" : "Reproducir música"}
-        aria-pressed={playing}
-      >
-        <MusicIcon playing={playing} />
-      </button>
 
       {/* 3. Historia (con fotos) */}
       <section className="paper-section story-opening" id="historia" aria-labelledby="story-title">
@@ -409,41 +384,30 @@ function Invitation({ playing, onToggleMusic }: { playing: boolean; onToggleMusi
         </small>
       </footer>
 
-      {playing && (
-        <iframe
-          className="music-embed"
-          src={`https://www.youtube.com/embed/${songId}?autoplay=1&loop=1&playlist=${songId}&controls=0&playsinline=1`}
-          title="Música de la invitación"
-          allow="autoplay; encrypted-media"
-          referrerPolicy="strict-origin-when-cross-origin"
-          tabIndex={-1}
-        />
-      )}
     </motion.main>
   );
 }
 
 export default function Home() {
   const [opened, setOpened] = useState(false);
-  const [playing, setPlaying] = useState(false);
+  const musicRef = useRef<InvitationMusicHandle>(null);
 
   function openInvitation() {
+    musicRef.current?.play();
     setOpened(true);
-    setPlaying(true);
     window.scrollTo({ top: 0, behavior: "instant" });
   }
 
   return (
-    <AnimatePresence mode="wait" initial={false}>
-      {opened ? (
-        <Invitation
-          key="invitation"
-          playing={playing}
-          onToggleMusic={() => setPlaying((value) => !value)}
-        />
-      ) : (
-        <Intro key="welcome" onOpen={openInvitation} />
-      )}
-    </AnimatePresence>
+    <>
+      <InvitationMusic ref={musicRef} visible={opened} />
+      <AnimatePresence mode="wait" initial={false}>
+        {opened ? (
+          <Invitation key="invitation" />
+        ) : (
+          <Intro key="welcome" onOpen={openInvitation} />
+        )}
+      </AnimatePresence>
+    </>
   );
 }
