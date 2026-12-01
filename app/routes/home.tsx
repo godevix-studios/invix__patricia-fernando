@@ -305,8 +305,8 @@ function Invitation() {
       <section className="date-section" aria-labelledby="date-title">
         <div className="date-paper">
           <h2 id="date-title">El gran día</h2>
-          <div className="date-line" aria-label="Viernes 23 de enero de 2027">
-            <span>Viernes</span>
+          <div className="date-line" aria-label="Sábado 23 de enero de 2027">
+            <span>Sábado</span>
             <strong>23</strong>
             <span>Enero · 2027</span>
           </div>
