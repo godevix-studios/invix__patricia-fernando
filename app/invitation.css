@@ -338,6 +338,12 @@
 .coffee { background: #73533e; }
 .blue { background: #486783; }
 
+.gift-section { padding: 65px 24px 90px; }
+.gift-inner { max-width: 760px; margin: 0 auto; padding: 70px 32px 78px; border-top: 1px solid #c8aa87; border-bottom: 1px solid #c8aa87; }
+.gift-section p { max-width: 36rem; }
+.gift-section a { color: var(--ink); text-decoration: none; }
+.gift-section a:hover { color: var(--ink-soft); }
+
 .rsvp-section { padding: 85px 24px 140px; background: var(--paper-light); text-align: center; }
 .rsvp-section p { max-width: 32rem; margin-bottom: 35px; }
 .rsvp-button {
@@ -433,6 +439,8 @@
   .itinerary-detail p { font-size: 1.16rem; }
   .dress-section { padding: 10px 22px 100px; }
   .dress-paper { padding: 70px 20px 80px; }
+  .gift-section { padding: 30px 22px 80px; }
+  .gift-inner { padding: 62px 4px 68px; }
   .rsvp-section { padding: 70px 24px 110px; }
   .rsvp-button { min-height: 54px; font-size: .64rem; }
   .site-footer { padding-bottom: 90px; }

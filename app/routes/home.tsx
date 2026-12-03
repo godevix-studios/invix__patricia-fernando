@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { Route } from "./+types/home";
 import { cn } from "../lib/cn";
 import { InvitationMusic, type InvitationMusicHandle } from "../components/invitation-music";
+import { GiftRegistry } from "../components/gift-registry";
 
 const venueMapUrl = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3644.3351726311807!2d-104.51489199999999!3d24.019243!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x869bb07ee698b0d9%3A0x46e42c3f9728aae5!2sHacienda%20Victoria!5e0!3m2!1ses-419!2smx!4v1795449568264!5m2!1ses-419!2smx";
 
@@ -373,7 +374,9 @@ function Invitation() {
         </div>
       </section>
 
-      {/* 8. Footer (sin sección RSVP) */}
+      <GiftRegistry />
+
+      {/* Footer (sin sección RSVP) */}
       <footer className="site-footer">
         <div className="footer-ornament" aria-hidden="true"><span>&amp;</span></div>
         <p>Gracias por ser parte de nuestra historia</p>
